@@ -1,0 +1,26 @@
+{
+  "namespace": "io.tracer.avro",
+  "type": "record",
+  "name": "FlightState",
+  "doc": "OpenSky ADS-B state vector, normalized for Kafka ingestion.",
+  "fields": [
+    { "name": "batch_time", "type": "long", "doc": "Unix seconds from OpenSky response time field" },
+    { "name": "icao24", "type": "string", "doc": "ICAO 24-bit transponder address (hex)" },
+    { "name": "callsign", "type": ["null", "string"], "default": null },
+    { "name": "origin_country", "type": ["null", "string"], "default": null },
+    { "name": "time_position", "type": ["null", "long"], "default": null },
+    { "name": "last_contact", "type": ["null", "long"], "default": null },
+    { "name": "longitude", "type": ["null", "double"], "default": null },
+    { "name": "latitude", "type": ["null", "double"], "default": null },
+    { "name": "baro_altitude", "type": ["null", "double"], "default": null },
+    { "name": "on_ground", "type": "boolean", "default": false },
+    { "name": "velocity", "type": ["null", "double"], "default": null },
+    { "name": "true_track", "type": ["null", "double"], "default": null },
+    { "name": "vertical_rate", "type": ["null", "double"], "default": null },
+    { "name": "geo_altitude", "type": ["null", "double"], "default": null },
+    { "name": "squawk", "type": ["null", "string"], "default": null },
+    { "name": "spi", "type": "boolean", "default": false },
+    { "name": "position_source", "type": ["null", "int"], "default": null },
+    { "name": "ingested_at", "type": "long", "doc": "Producer wall-clock Unix millis" }
+  ]
+}
